@@ -15,138 +15,249 @@
       body {
         font-family: "Inter", sans-serif;
       }
+      .heat-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+      }
+      .heat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 24px rgba(0, 75, 141, 0.15);
+      }
+      .heat-card.surplus {
+        background: linear-gradient(135deg, rgba(30, 156, 87, 0.08) 0%, rgba(30, 156, 87, 0.02) 100%);
+        border: 1.5px solid rgba(30, 156, 87, 0.3);
+      }
+      .heat-card.cukup {
+        background: linear-gradient(135deg, rgba(250, 204, 21, 0.08) 0%, rgba(250, 204, 21, 0.02) 100%);
+        border: 1.5px solid rgba(250, 204, 21, 0.3);
+      }
+      .heat-card.defisit {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(239, 68, 68, 0.02) 100%);
+        border: 1.5px solid rgba(239, 68, 68, 0.3);
+      }
+      .filter-btn {
+        transition: all 0.3s ease;
+      }
+      .filter-btn.active {
+        background-color: #004b8d;
+        color: white;
+        box-shadow: 0 4px 12px rgba(0, 75, 141, 0.3);
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      .status-dot.surplus {
+        background-color: #1e9c57;
+      }
+      .status-dot.cukup {
+        background-color: #facc15;
+      }
+      .status-dot.defisit {
+        background-color: #ef4444;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
     </style>
   </head>
 
-  <body class="bg-gray-50 text-gray-800">
-    <nav class="bg-white shadow-md fixed w-full z-50 top-0 transition-all duration-300">
+  <body class="bg-white text-slate-800 font-sans">
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm fixed w-full z-50 top-0 border-b border-gray-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-20 items-center">
-          <div class="flex-shrink-0 flex items-center gap-3">
-            <div class="bg-emerald-100 p-2 rounded-lg">
-              <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          <div class="flex items-center gap-3">
+            <div class="bg-[#1E9C57] p-2 rounded-lg text-white shadow-lg shadow-green-600/20">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
             </div>
             <div class="flex flex-col">
-              <span class="font-bold text-2xl text-emerald-900 leading-none tracking-tight">KFI</span>
-              <span class="text-xs text-gray-500 font-medium tracking-wide">Kaltim Food Integrator</span>
+              <span class="font-bold text-2xl text-[#004B8D] leading-none tracking-tight">KFI</span>
+              <span class="text-xs text-gray-500 font-medium">Kaltim Food Integrator</span>
             </div>
           </div>
-
           <div class="hidden md:flex space-x-8">
-            <a href="#" class="text-gray-600 hover:text-emerald-600 font-medium transition py-2">Beranda</a>
-            <a href="#fitur" class="text-gray-600 hover:text-emerald-600 font-medium transition py-2">Fitur Utama</a>
-            <a href="#dashboard" class="text-gray-600 hover:text-emerald-600 font-medium transition py-2">Dashboard Data</a>
-            <a href="#mitra" class="text-gray-600 hover:text-emerald-600 font-medium transition py-2">Mitra UMKM</a>
+            <a href="#" class="text-gray-600 hover:text-[#004B8D] font-medium py-2 transition">Beranda</a>
+            <a href="#analitik" class="text-gray-600 hover:text-[#004B8D] font-medium py-2 transition">Data</a>
+            <a href="#pilar" class="text-gray-600 hover:text-[#004B8D] font-medium py-2 transition">Inovasi</a>
+            <a href="#dss" class="text-gray-600 hover:text-[#004B8D] font-medium py-2 transition">Rekomendasi</a>
           </div>
-
           <div class="hidden md:flex items-center gap-4">
-            <a href="#" class="text-sm font-medium text-gray-500 hover:text-emerald-600">Bantuan</a>
-            <a href="#" class="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-2.5 rounded-full font-semibold transition shadow-lg hover:shadow-emerald-500/30 transform hover:-translate-y-0.5"> Login Dinas </a>
-          </div>
-
-          <div class="md:hidden flex items-center">
-            <button class="text-gray-500 hover:text-emerald-600 focus:outline-none">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-            </button>
+            <a href="#" class="bg-[#004B8D] hover:bg-blue-900 text-white px-6 py-2.5 rounded-full font-semibold transition shadow-lg shadow-blue-200 hover:-translate-y-0.5"> Login Dashboard </a>
           </div>
         </div>
       </div>
     </nav>
+    <div class="h-20"></div>
 
-    <section class="relative bg-slate-900 pt-10 pb-20 lg:pt-24 lg:pb-32 overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=2070&auto=format&fit=crop" alt="Agriculture Tech Background" class="w-full h-full object-cover opacity-20" />
-        <div class="absolute inset-0 bg-gradient-to-r from-emerald-900/95 to-slate-900/90"></div>
-      </div>
+    <section class="relative pt-24 pb-40 overflow-hidden bg-slate-50">
+      <!-- Grid Background - OPTIMIZED OPACITY -->
+      <div class="absolute inset-0 z-0 opacity-15" style="background-image: linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px); background-size: 50px 50px"></div>
+
+      <!-- Gradient Blur Circles -->
+      <div class="absolute top-0 right-0 -mr-32 -mt-32 w-[600px] h-[600px] rounded-full bg-gradient-to-b from-blue-100 to-transparent blur-3xl opacity-50 pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 -ml-32 -mb-32 w-[600px] h-[600px] rounded-full bg-gradient-to-t from-emerald-100 to-transparent blur-3xl opacity-50 pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-          <div class="text-left space-y-6 animate-fade-in-up">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/50 border border-emerald-500/30 text-emerald-300 text-sm font-medium">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              Inovasi Digital IKN & Kaltim
+        <!-- TEXT CONTENT -->
+        <div class="text-center max-w-4xl mx-auto mb-20">
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blue-100 text-[#004B8D] text-xs font-bold mb-8 shadow-sm hover:shadow-md transition-all duration-300 cursor-default">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#004B8D]"></span>
+            </span>
+            PROTOTYPE FOR YELP 2025
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 leading-tight tracking-tight mb-8">
+            Sistem Integrasi Pangan <br class="hidden md:block" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#1E9C57] via-emerald-500 to-[#004B8D]">IKN & Kalimantan Timur</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10">
+            Platform <i>digital supply chain</i> terpadu untuk monitoring stok, stabilitas harga, dan distribusi logistik secara <span class="font-bold text-slate-900">Real-time</span>.
+          </p>
+
+          <!-- CTA Buttons - EXPANDED GAP -->
+          <div class="mt-10 flex flex-col sm:flex-row justify-center gap-6 sm:gap-8">
+            <a
+              href="#analitik"
+              class="px-8 py-3.5 rounded-full bg-[#004B8D] text-white font-semibold shadow-lg shadow-blue-900/20 hover:bg-blue-700 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2 group"
+            >
+              <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                ></path>
+              </svg>
+              Lihat Data Pangan
+            </a>
+            <a href="#pilar" class="px-8 py-3.5 rounded-full bg-white text-slate-700 font-semibold border-2 border-slate-200 shadow-sm hover:border-[#004B8D] hover:bg-blue-50 transition-all duration-300 flex items-center justify-center">
+              Pelajari Konsep
+            </a>
+          </div>
+        </div>
+
+        <!-- CARDS SECTION - IMPROVED LAYOUT -->
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Card 1: STOK GUDANG (PRIORITAS) -->
+          <div class="card-hover bg-white/85 backdrop-blur-sm p-6 rounded-2xl border border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-emerald-50 rounded-lg text-[#1E9C57]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm">Stok Gudang</h3>
+                  <p class="text-[10px] text-slate-500">Data Bulog Kaltim</p>
+                </div>
+              </div>
             </div>
 
-            <h1 class="text-4xl lg:text-6xl font-bold text-white leading-tight">Platform <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Digital Supply Chain</span> Pangan Terpadu</h1>
-
-            <p class="text-lg text-gray-300 max-w-xl leading-relaxed">
-              Sistem monitoring <b>real-time</b> untuk ketersediaan pangan, harga, distribusi logistik, dan kebutuhan IKN. Menghubungkan BI, Pemda, dan Petani dalam satu ekosistem data.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4 pt-2">
-              <a href="#dashboard" class="px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg shadow-lg shadow-orange-500/30 transition transform hover:-translate-y-1 text-center"> Lihat Dashboard Data </a>
-              <a href="#fitur" class="px-8 py-4 bg-transparent border border-gray-500 text-white hover:bg-white/10 font-semibold rounded-lg transition text-center"> Pelajari Konsep </a>
-            </div>
-
-            <div class="pt-8 border-t border-gray-700/50 mt-8">
-              <p class="text-xs text-gray-400 mb-3 uppercase tracking-wider">Didukung Data Terintegrasi:</p>
-              <div class="flex gap-4 opacity-70 grayscale hover:grayscale-0 transition duration-300">
-                <span class="font-bold text-white text-lg">BI</span>
-                <span class="font-bold text-white text-lg">BMKG</span>
-                <span class="font-bold text-white text-lg">BPS</span>
-                <span class="font-bold text-white text-lg">BULOG</span>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs mb-2">
+                  <span class="font-semibold text-slate-700">Beras (13.5k Ton)</span>
+                  <span class="text-[#1E9C57] font-bold bg-emerald-50 px-2 py-0.5 rounded-full text-[9px]">Aman</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                  <div class="bg-gradient-to-r from-[#1E9C57] to-emerald-500 h-2.5 rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-2">
+                  <span class="font-semibold text-slate-700">Telur (420 Ton)</span>
+                  <span class="text-yellow-600 font-bold bg-yellow-50 px-2 py-0.5 rounded-full text-[9px]">Waspada</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                  <div class="bg-gradient-to-r from-yellow-400 to-yellow-500 h-2.5 rounded-full" style="width: 45%"></div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="relative hidden lg:block">
-            <div class="absolute -top-10 -right-10 w-72 h-72 bg-emerald-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-            <div class="absolute -bottom-10 -left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-
-            <div class="relative bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-2xl text-white">
-              <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+          <!-- Card 2: HARGA PASAR -->
+          <div class="card-hover bg-white/85 backdrop-blur-sm p-6 rounded-2xl border border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-blue-50 rounded-lg text-[#004B8D]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                  </svg>
+                </div>
                 <div>
-                  <h3 class="font-bold text-lg">Status Pangan Kaltim</h3>
-                  <p class="text-xs text-emerald-300">Update: Real-time (SPI BI)</p>
+                  <h3 class="font-bold text-slate-900 text-sm">Harga Pasar (SPI)</h3>
+                  <p class="text-[10px] text-slate-500">Update: 10:00 WITA</p>
                 </div>
-                <div class="bg-red-500/20 text-red-300 px-3 py-1 rounded text-xs font-bold animate-pulse">! Volatilitas Tinggi</div>
               </div>
+              <span class="text-[10px] bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-bold animate-pulse">LIVE</span>
+            </div>
 
-              <div class="space-y-4">
-                <div class="bg-slate-800/50 p-4 rounded-lg flex justify-between items-center">
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400">🌾</div>
-                    <div>
-                      <p class="text-sm font-medium">Stok Beras (Samarinda)</p>
-                      <p class="text-xs text-gray-400">Gudang Bulog & Pasar</p>
-                    </div>
-                  </div>
-                  <div class="text-right">
-                    <p class="font-bold text-lg">2,450 Ton</p>
-                    <p class="text-xs text-emerald-400">▲ Surplus Aman</p>
-                  </div>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-sm font-medium text-slate-700">Beras Medium</span>
+                <div class="text-right">
+                  <span class="block font-bold text-slate-900 text-sm">Rp 14.200</span>
+                  <span class="text-[10px] text-red-500 font-bold">▲ 2.1%</span>
                 </div>
+              </div>
+              <div class="flex justify-between items-center p-3 rounded-lg bg-slate-50 border border-slate-100">
+                <span class="text-sm font-medium text-slate-700">Cabai Merah</span>
+                <div class="text-right">
+                  <span class="block font-bold text-slate-900 text-sm">Rp 68.000</span>
+                  <span class="text-[10px] text-[#1E9C57] font-bold">▼ 3.2%</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                <div class="bg-slate-800/50 p-4 rounded-lg flex justify-between items-center">
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400">🌶️</div>
-                    <div>
-                      <p class="text-sm font-medium">Harga Cabai Rawit</p>
-                      <p class="text-xs text-gray-400">Rata-rata Kaltim</p>
-                    </div>
-                  </div>
-                  <div class="text-right">
-                    <p class="font-bold text-lg">Rp 85.000/kg</p>
-                    <p class="text-xs text-red-400">▲ Naik 12% (Alert)</p>
-                  </div>
+          <!-- Card 3: PETA RISIKO -->
+          <div class="card-hover bg-white/85 backdrop-blur-sm p-6 rounded-2xl border border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-red-50 rounded-lg text-red-600">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                  </svg>
                 </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm">Peta Risiko</h3>
+                  <p class="text-[10px] text-slate-500">Logistik & Cuaca</p>
+                </div>
+              </div>
+            </div>
 
-                <div class="bg-slate-800/50 p-4 rounded-lg flex justify-between items-center">
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400">🚚</div>
-                    <div>
-                      <p class="text-sm font-medium">Distribusi ke IKN</p>
-                      <p class="text-xs text-gray-400">Jalur Tol Balikpapan</p>
-                    </div>
-                  </div>
-                  <div class="text-right">
-                    <p class="font-bold text-lg">Lancar</p>
-                    <p class="text-xs text-blue-400">Estimasi 2 Jam</p>
-                  </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-red-50 border border-red-100">
+                <div class="flex items-center gap-2">
+                  <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+                  </span>
+                  <span class="text-xs font-bold text-slate-800">Mahulu</span>
                 </div>
+                <span class="text-[10px] font-bold text-red-700">Akses Putus</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-yellow-50 border border-yellow-100">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-yellow-500"></span>
+                  <span class="text-xs font-bold text-slate-800">Samarinda</span>
+                </div>
+                <span class="text-[10px] font-bold text-yellow-700">Inflasi Pangan</span>
               </div>
             </div>
           </div>
@@ -154,7 +265,354 @@
       </div>
     </section>
 
-    <section id="latar-belakang" class="py-20 bg-white">
+    <!-- ANALYTICS SECTION -->
+    <section id="analitik" class="py-24 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-green-100 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
+      <div class="absolute inset-0 z-0 opacity-5" style="background-image: linear-gradient(#475569 1px, transparent 1px), linear-gradient(90deg, #475569 1px, transparent 1px); background-size: 40px 40px"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row justify-between items-end mb-10 gap-8 pb-8 border-b border-gray-200/60">
+          <div>
+            <span class="text-[#1E9C57] font-bold tracking-widest uppercase text-xs mb-2 block">Data Intelligence</span>
+            <h2 class="text-4xl font-bold text-slate-900 mb-3">Analisis Pangan Real-time</h2>
+            <p class="text-gray-600 text-sm max-w-lg leading-relaxed">Monitoring stok, harga, dan neraca pangan antar-wilayah berbasis data terintegrasi dengan visualisasi interaktif.</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
+            <button class="group flex items-center gap-2 bg-white px-5 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-600 hover:border-[#004B8D] hover:text-[#004B8D] transition shadow-sm w-full sm:w-auto justify-center">
+              <svg class="w-4 h-4 text-gray-400 group-hover:text-[#004B8D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+              <span>7 Hari Terakhir</span>
+            </button>
+            <button
+              class="flex items-center gap-2 bg-[#004B8D] text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-800 transition shadow-lg shadow-blue-900/20 w-full sm:w-auto justify-center transform hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              Export Data
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 h-auto lg:h-[650px]">
+          <div class="lg:col-span-4 flex flex-col gap-6 h-full">
+            <div class="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col flex-1 group">
+              <div class="px-6 py-4 border-b border-gray-50 flex justify-between items-center bg-gradient-to-r from-gray-50 to-white">
+                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-[#004B8D]"></div>
+                  Tren Harga Beras
+                </h3>
+                <span class="text-[10px] font-bold text-[#1E9C57] bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">Stabil</span>
+              </div>
+              <div class="p-5 flex-1 w-full relative">
+                <div id="chartHargaBeras" class="absolute inset-0 w-full h-full p-2"></div>
+              </div>
+              <div class="px-6 py-3 border-t border-gray-50 text-xs flex justify-between bg-slate-50/50">
+                <span class="text-gray-500">Rata-rata:</span>
+                <span class="font-bold text-slate-900">Rp 14.050/kg</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col flex-1 group">
+              <div class="px-6 py-4 border-b border-gray-50 flex justify-between items-center bg-gradient-to-r from-gray-50 to-white">
+                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-orange-500"></div>
+                  Neraca Pangan
+                </h3>
+                <span class="text-[10px] font-bold text-gray-600 bg-gray-100 px-2.5 py-1 rounded-full border border-gray-200">Ton</span>
+              </div>
+              <div class="p-5 flex-1 w-full relative">
+                <div id="chartSurplus" class="absolute inset-0 w-full h-full p-2"></div>
+              </div>
+              <div class="px-6 py-3 border-t border-gray-50 text-xs flex justify-between bg-slate-50/50">
+                <span class="text-gray-500">Total Surplus:</span>
+                <span class="font-bold text-[#1E9C57]">+1.900 Ton</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 h-full">
+            <div class="bg-white rounded-2xl shadow-[0_4px_25px_-5px_rgba(0,0,0,0.08)] border border-gray-200 overflow-hidden h-full flex flex-col relative group">
+              <div class="px-6 py-5 border-b border-gray-100 bg-white/80 backdrop-blur-sm z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                    <svg class="w-5 h-5 text-[#1E9C57]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 20l-5.447-2.724A1 1 0 003 16.382V5.618a1 1 0 011.553-.894L9 7m0 0l6-3.446M9 7v10m0-10L3 5m6 0l6-3m6 3v10.618a1 1 0 01-.553.894L15 20m0 0l-6 3m6-3v-10m0 10l6 3"
+                      ></path>
+                    </svg>
+                    Sebaran Stok Wilayah
+                  </h3>
+                  <div class="flex items-center gap-3 mt-1.5 ml-7 text-[10px] font-medium uppercase tracking-wide text-gray-500">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#1E9C57]"></span> Surplus</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Cukup</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Defisit</span>
+                  </div>
+                </div>
+
+                <div class="flex bg-slate-100 p-1 rounded-lg">
+                  <button class="px-3 py-1 text-xs font-bold rounded-md bg-white text-[#004B8D] shadow-sm transition">Beras</button>
+                  <button class="px-3 py-1 text-xs font-medium rounded-md text-gray-500 hover:text-gray-700 transition">Telur</button>
+                  <button class="px-3 py-1 text-xs font-medium rounded-md text-gray-500 hover:text-gray-700 transition">Cabai</button>
+                </div>
+              </div>
+
+              <div class="relative flex-1 bg-slate-50 w-full overflow-hidden">
+                <div class="absolute inset-0 z-0 opacity-10" style="background-image: linear-gradient(#94a3b8 1px, transparent 1px), linear-gradient(90deg, #94a3b8 1px, transparent 1px); background-size: 40px 40px"></div>
+
+                <div class="absolute inset-0 flex items-center justify-center p-4 z-0">
+                  <svg viewBox="0 0 600 700" class="w-full h-full drop-shadow-xl" style="transform: scale(1.05)">
+                    <path
+                      d="M150,150 C180,100 250,50 350,50 L450,100 L550,200 C570,220 560,280 500,320 L480,400 L450,450 L420,550 L380,620 L300,650 L250,600 L250,500 L200,450 L100,300 L120,200 Z"
+                      fill="#f8fafc"
+                      stroke="#cbd5e1"
+                      stroke-width="2"
+                      class="hover:fill-slate-100 transition-all duration-500 ease-in-out"
+                    ></path>
+                    <circle cx="400" cy="500" r="80" fill="none" stroke="#3b82f6" stroke-width="0.5" opacity="0">
+                      <animate attributeName="r" from="0" to="120" dur="4s" repeatCount="indefinite" />
+                      <animate attributeName="opacity" values="0.3;0" dur="4s" repeatCount="indefinite" />
+                    </circle>
+                  </svg>
+                </div>
+
+                <div class="absolute top-[38%] left-[25%] group/marker cursor-pointer z-10">
+                  <div class="relative">
+                    <span class="relative inline-flex rounded-full h-4 w-4 bg-red-600 border-2 border-white shadow-md z-10"></span
+                    ><span class="absolute top-0 left-0 inline-flex rounded-full h-4 w-4 bg-red-500 opacity-75 animate-ping"></span>
+                  </div>
+                  <div
+                    class="absolute bottom-5 left-1/2 -translate-x-1/2 mb-2 w-28 bg-white/95 backdrop-blur rounded-lg p-2 text-center border border-red-100 shadow-xl invisible group-hover/marker:visible opacity-0 group-hover/marker:opacity-100 transition-all transform translate-y-2 group-hover/marker:translate-y-0 z-20"
+                  >
+                    <p class="font-bold text-slate-800 text-[10px]">MAHULU</p>
+                    <p class="text-[9px] text-red-600 font-bold">Defisit</p>
+                  </div>
+                </div>
+                <div class="absolute top-[18%] left-[60%] group/marker cursor-pointer z-10">
+                  <div class="relative"><span class="relative inline-flex rounded-full h-4 w-4 bg-[#1E9C57] border-2 border-white shadow-md z-10"></span></div>
+                  <div
+                    class="absolute bottom-5 left-1/2 -translate-x-1/2 mb-2 w-28 bg-white/95 backdrop-blur rounded-lg p-2 text-center border border-green-100 shadow-xl invisible group-hover/marker:visible opacity-0 group-hover/marker:opacity-100 transition-all transform translate-y-2 group-hover/marker:translate-y-0 z-20"
+                  >
+                    <p class="font-bold text-slate-800 text-[10px]">BERAU</p>
+                    <p class="text-[9px] text-green-600 font-bold">Surplus</p>
+                  </div>
+                </div>
+                <div class="absolute top-[50%] left-[50%] group/marker cursor-pointer z-10">
+                  <div class="relative">
+                    <span class="relative inline-flex rounded-full h-6 w-6 bg-[#1E9C57] border-2 border-white shadow-md flex items-center justify-center transition group-hover/marker:scale-110"
+                      ><span class="text-[8px] text-white font-bold">K</span></span
+                    >
+                  </div>
+                  <div
+                    class="absolute bottom-6 left-1/2 -translate-x-1/2 mb-2 w-28 bg-white/95 backdrop-blur rounded-lg p-2 text-center border border-green-100 shadow-xl invisible group-hover/marker:visible opacity-0 group-hover/marker:opacity-100 transition-all transform translate-y-2 group-hover/marker:translate-y-0 z-20"
+                  >
+                    <p class="font-bold text-slate-800 text-[10px]">KUKAR</p>
+                    <p class="text-[9px] text-green-600 font-bold">Lumbung Pangan</p>
+                  </div>
+                </div>
+                <div class="absolute top-[60%] left-[62%] group/marker cursor-pointer z-20">
+                  <div class="relative"><span class="relative inline-flex rounded-full h-4 w-4 bg-yellow-400 border-2 border-white shadow-md transition group-hover/marker:scale-125"></span></div>
+                  <div
+                    class="absolute bottom-5 left-1/2 -translate-x-1/2 mb-2 w-28 bg-white/95 backdrop-blur rounded-lg p-2 text-center border border-yellow-100 shadow-xl invisible group-hover/marker:visible opacity-0 group-hover/marker:opacity-100 transition-all transform translate-y-2 group-hover/marker:translate-y-0 z-20"
+                  >
+                    <p class="font-bold text-slate-800 text-[10px]">SAMARINDA</p>
+                    <p class="text-[9px] text-yellow-600 font-bold">Harga Naik</p>
+                  </div>
+                </div>
+                <div class="absolute top-[75%] left-[58%] group/marker cursor-pointer z-10">
+                  <div class="relative">
+                    <span class="relative inline-flex rounded-full h-4 w-4 bg-red-600 border-2 border-white shadow-md z-10 transition group-hover/marker:scale-125"></span
+                    ><span class="absolute top-0 left-0 inline-flex rounded-full h-4 w-4 bg-red-500 opacity-75 animate-ping"></span>
+                  </div>
+                  <div
+                    class="absolute bottom-5 left-1/2 -translate-x-1/2 mb-2 w-28 bg-white/95 backdrop-blur rounded-lg p-2 text-center border border-red-100 shadow-xl invisible group-hover/marker:visible opacity-0 group-hover/marker:opacity-100 transition-all transform translate-y-2 group-hover/marker:translate-y-0 z-20"
+                  >
+                    <p class="font-bold text-slate-800 text-[10px]">BALIKPAPAN</p>
+                    <p class="text-[9px] text-red-600 font-bold">Defisit (-900T)</p>
+                  </div>
+                </div>
+                <div class="absolute top-[72%] left-[52%] group/marker cursor-pointer z-20">
+                  <div class="relative">
+                    <span class="relative inline-flex rounded-full h-5 w-5 bg-[#1E9C57] border-2 border-white shadow-md z-10 transition group-hover/marker:scale-110"></span
+                    ><span class="absolute -inset-1 rounded-full border-2 border-yellow-500 opacity-50 animate-pulse"></span>
+                  </div>
+                  <div
+                    class="absolute bottom-6 left-1/2 -translate-x-1/2 mb-2 w-32 bg-white/95 backdrop-blur rounded-lg p-2 text-center border-l-4 border-yellow-500 shadow-xl invisible group-hover/marker:visible opacity-0 group-hover/marker:opacity-100 transition-all transform translate-y-2 group-hover/marker:translate-y-0 z-20"
+                  >
+                    <p class="font-bold text-[#004B8D] text-[10px]">IBU KOTA NUSANTARA</p>
+                    <p class="text-[9px] text-green-600 font-bold">Surplus (+350T)</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-6 py-3 border-t border-gray-100 bg-slate-50 flex justify-between items-center text-[10px] text-gray-400">
+                <span>Terakhir update: Hari ini, 10:00 WITA</span>
+                <span class="font-mono">Sync: ON</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilar" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-[#1E9C57] font-bold tracking-wider uppercase text-sm">Ekosistem Digital</span>
+          <h2 class="text-3xl font-bold text-[#004B8D] mt-2">Empat Pilar Utama KFI</h2>
+          <p class="text-gray-500 mt-4">Integrasi hulu ke hilir untuk menopang kebutuhan IKN.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="p-3 bg-blue-100 rounded-lg text-[#004B8D]">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800">1. Price & Supply Monitor</h3>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+              <p class="text-xs font-bold text-gray-400 uppercase mb-3">Top 3 Komoditas Volatile (Naik)</p>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center border-b border-dashed border-gray-100 pb-2">
+                  <span class="text-sm font-medium">🌶️ Cabai Rawit</span><span class="text-xs font-bold text-red-500 bg-red-50 px-2 py-1 rounded">+12% (Waspada)</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-dashed border-gray-100 pb-2">
+                  <span class="text-sm font-medium">🧅 Bawang Merah</span><span class="text-xs font-bold text-yellow-600 bg-yellow-50 px-2 py-1 rounded">+4.5% (Pantau)</span>
+                </div>
+                <div class="flex justify-between items-center"><span class="text-sm font-medium">🐔 Daging Ayam</span><span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">+1.2% (Stabil)</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="p-3 bg-indigo-100 rounded-lg text-indigo-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800">2. Distribution & Logistics</h3>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+                <p class="text-[10px] text-gray-500 mb-1">Status Rute</p>
+                <p class="font-bold text-indigo-700 text-sm">Balikpapan ➝ Mahulu</p>
+                <span class="inline-block mt-2 text-[10px] font-bold text-white bg-red-500 px-2 py-0.5 rounded-full">Terhambat</span>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+                <p class="text-[10px] text-gray-500 mb-1">Info Cuaca (BMKG)</p>
+                <div class="flex items-center justify-center gap-1 text-slate-700">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg
+                  ><span class="font-bold text-sm">Hujan Ekstrim</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="p-3 bg-orange-100 rounded-lg text-orange-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800">3. UMKM & Farmer Linkage</h3>
+            </div>
+            <div class="overflow-hidden bg-white rounded-xl border border-slate-200 shadow-sm">
+              <table class="min-w-full text-left text-sm">
+                <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
+                  <tr>
+                    <th class="px-4 py-3 font-medium">Produk</th>
+                    <th class="px-4 py-3 font-medium">Supply</th>
+                    <th class="px-4 py-3 font-medium">Harga</th>
+                    <th class="px-4 py-3 font-medium text-center">QRIS</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Beras Kutai</td>
+                    <td class="px-4 py-3">2 Ton</td>
+                    <td class="px-4 py-3">Rp 12.500</td>
+                    <td class="px-4 py-3 text-center text-[#1E9C57]">
+                      <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4h2v-4zM6 6h6v6H6V6zm0 8h6v6H6v-6zm8-8h6v6h-6V6z"></path>
+                      </svg>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Telur Kukar</td>
+                    <td class="px-4 py-3">500 Kg</td>
+                    <td class="px-4 py-3">Rp 26.000</td>
+                    <td class="px-4 py-3 text-center text-[#1E9C57]">
+                      <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4h2v-4zM6 6h6v6H6V6zm0 8h6v6H6v-6zm8-8h6v6h-6V6z"></path>
+                      </svg>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-lg transition">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="p-3 bg-purple-100 rounded-lg text-purple-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-800">4. IKN Food Matching</h3>
+            </div>
+            <div class="overflow-hidden bg-white rounded-xl border border-slate-200 shadow-sm">
+              <table class="min-w-full text-left text-sm">
+                <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
+                  <tr>
+                    <th class="px-4 py-3 font-medium">Item</th>
+                    <th class="px-4 py-3 font-medium">IKN Need</th>
+                    <th class="px-4 py-3 font-medium">Lokal</th>
+                    <th class="px-4 py-3 font-medium text-right">Gap</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Beras</td>
+                    <td class="px-4 py-3">20k Ton</td>
+                    <td class="px-4 py-3">11k Ton</td>
+                    <td class="px-4 py-3 text-right font-bold text-red-500">-9.000</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Telur</td>
+                    <td class="px-4 py-3">5k Ton</td>
+                    <td class="px-4 py-3">1.2k Ton</td>
+                    <td class="px-4 py-3 text-right font-bold text-red-500">-3.800</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-gray-400 mt-2 text-right italic">*Proyeksi kebutuhan IKN 2025</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="latar-belakang" class="py-20 bg-slate-50 border-t border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16 max-w-3xl mx-auto">
           <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl mb-4">Mengatasi Tantangan Pangan Kaltim</h2>
@@ -163,7 +621,7 @@
         </div>
 
         <div class="grid md:grid-cols-3 gap-8">
-          <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-xl transition duration-300 hover:-translate-y-2 group">
+          <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-xl transition duration-300 hover:-translate-y-2 group">
             <div class="w-14 h-14 bg-red-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-red-500 transition duration-300">
               <svg class="w-8 h-8 text-red-600 group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
@@ -172,8 +630,7 @@
             <h3 class="text-xl font-bold text-gray-900 mb-3">Ketergantungan Pasokan</h3>
             <p class="text-gray-600 leading-relaxed">Mengurangi ketergantungan tinggi pasokan pangan dari luar daerah dengan memprioritaskan penyerapan produksi petani lokal dan UMKM.</p>
           </div>
-
-          <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-xl transition duration-300 hover:-translate-y-2 group">
+          <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-xl transition duration-300 hover:-translate-y-2 group">
             <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-500 transition duration-300">
               <svg class="w-8 h-8 text-blue-600 group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
@@ -188,8 +645,7 @@
             <h3 class="text-xl font-bold text-gray-900 mb-3">Efisiensi Logistik</h3>
             <p class="text-gray-600 leading-relaxed">Solusi atas mahalnya biaya logistik dan sulitnya akses distribusi ke daerah hulu (Mahulu/Kubar) melalui <i>Distribution Hub</i> terintegrasi.</p>
           </div>
-
-          <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-xl transition duration-300 hover:-translate-y-2 group">
+          <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-lg hover:shadow-xl transition duration-300 hover:-translate-y-2 group">
             <div class="w-14 h-14 bg-emerald-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-emerald-500 transition duration-300">
               <svg class="w-8 h-8 text-emerald-600 group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
@@ -202,204 +658,206 @@
       </div>
     </section>
 
-    <section id="fitur" class="py-20 bg-emerald-50">
+    <section id="dss" class="py-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-16">
-          <span class="text-emerald-600 font-bold tracking-wider uppercase text-sm">Ekosistem KFI</span>
-          <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl mt-2">Empat Pilar Inovasi Digital</h2>
-          <p class="text-gray-600 mt-4 max-w-2xl">KFI mengintegrasikan teknologi pemantauan, logistik, dan marketplace dalam satu platform terpadu.</p>
+        <div class="mb-10 text-center">
+          <div class="inline-block bg-[#004B8D] text-white text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide">Decision Support System</div>
+          <h2 class="text-3xl font-bold text-gray-800">Rekomendasi Kebijakan Cerdas</h2>
+          <p class="text-gray-500 mt-2 max-w-2xl mx-auto">AI menganalisis data volatilitas dan stok untuk memberikan saran aksi bagi TPID dan Pemerintah Daerah.</p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-8">
-          <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 hover:-translate-y-1">
-            <div class="flex items-start justify-between mb-6">
-              <div class="p-3 bg-emerald-100 rounded-xl">
-                <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-6 border-l-4 border-yellow-400 shadow-sm hover:shadow-md transition relative overflow-hidden group border border-t-gray-100 border-r-gray-100 border-b-gray-100">
+            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+              <svg class="w-24 h-24 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-4"><span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-1 rounded border border-yellow-200">PERLU ATENSI</span></div>
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Lakukan Operasi Pasar</h3>
+            <p class="text-sm text-gray-500 mb-4">Komoditas Cabai Merah mengalami lonjakan harga signifikan di Samarinda.</p>
+            <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+              <p class="text-xs font-bold text-gray-400 uppercase mb-1">Reasoning AI:</p>
+              <p class="text-xs text-gray-700 font-mono">Volatilitas > 10% dalam 24 jam.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-6 border-l-4 border-red-500 shadow-sm hover:shadow-md transition relative overflow-hidden group border border-t-gray-100 border-r-gray-100 border-b-gray-100">
+            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+              <svg class="w-24 h-24 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-4"><span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-1 rounded border border-red-200 animate-pulse">KRITIS</span></div>
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Kirim Stok ke Mahulu</h3>
+            <p class="text-sm text-gray-500 mb-4">Deteksi defisit stok beras dan akses jalan darat terputus akibat cuaca.</p>
+            <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+              <p class="text-xs font-bold text-gray-400 uppercase mb-1">Reasoning AI:</p>
+              <p class="text-xs text-gray-700 font-mono">Defisit 300 ton & Risiko Logistik Tinggi.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-6 border-l-4 border-[#1E9C57] shadow-sm hover:shadow-md transition relative overflow-hidden group border border-t-gray-100 border-r-gray-100 border-b-gray-100">
+            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+              <svg class="w-24 h-24 text-[#1E9C57]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between mb-4"><span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded border border-green-200">REKOMENDASI</span></div>
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Optimalisasi Rute PPU</h3>
+            <p class="text-sm text-gray-500 mb-4">Alihkan distribusi melalui jalur laut untuk efisiensi biaya logistik.</p>
+            <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+              <p class="text-xs font-bold text-gray-400 uppercase mb-1">Reasoning AI:</p>
+              <p class="text-xs text-gray-700 font-mono">Kapal kargo tersedia 2 unit (Port Balikpapan).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="relative py-24 overflow-hidden bg-slate-50 border-t border-slate-200">
+      <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] pointer-events-none"></div>
+      <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100 rounded-full blur-3xl opacity-30 pointer-events-none -mr-20 -mt-20"></div>
+      <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-emerald-100 rounded-full blur-3xl opacity-30 pointer-events-none -ml-20 -mb-20"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16 max-w-3xl mx-auto">
+          <span class="text-[#1E9C57] font-bold tracking-widest uppercase text-xs mb-2 block">Mengenal KFI</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">Solusi Cerdas untuk <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#1E9C57] to-[#004B8D]">Ketahanan Pangan</span> Masa Depan</h2>
+          <p class="text-lg text-gray-600 leading-relaxed">Kaltim Food Integrator (KFI) bukan sekadar dashboard, melainkan ekosistem digital yang menghubungkan seluruh pemangku kepentingan pangan untuk IKN dan Kalimantan Timur.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+          <div class="space-y-8">
+            <div class="bg-white rounded-2xl p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-gray-100 hover:shadow-lg transition duration-300 relative overflow-hidden group">
+              <div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition transform group-hover:scale-110">
+                <svg class="w-32 h-32 text-[#004B8D]" fill="currentColor" viewBox="0 0 24 24">
                   <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                  ></path>
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
+                  />
                 </svg>
               </div>
-              <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold">Monitoring</span>
+              <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-[#004B8D]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                Apa itu KFI?
+              </h3>
+              <p class="text-gray-600 leading-relaxed text-justify relative z-10">
+                Sistem <i>digital supply chain</i> pangan yang dirancang untuk menyediakan data terintegrasi dan <i>real-time</i>. Inovasi ini hadir untuk memperkuat ketahanan pangan daerah, mendukung pengendalian inflasi, serta menyiapkan
+                ekosistem logistik pangan yang tangguh menjelang pemindahan IKN.
+              </p>
             </div>
-            <h3 class="text-xl font-bold text-gray-900 mb-3">Food Price & Supply Dashboard</h3>
-            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Sistem pemantauan <i>real-time</i> harga harian (SPI BI), stok, dan luas panen. Dilengkapi <b>Heat Map</b> untuk memetakan daerah surplus dan defisit secara visual.</p>
-            <ul class="space-y-2">
-              <li class="flex items-center text-sm text-gray-500">
-                <svg class="w-4 h-4 text-emerald-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Integrasi Data SPI Bank Indonesia
-              </li>
-              <li class="flex items-center text-sm text-gray-500">
-                <svg class="w-4 h-4 text-emerald-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Analisis Volatilitas Harga
-              </li>
-            </ul>
-          </div>
 
-          <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 hover:-translate-y-1">
-            <div class="flex items-start justify-between mb-6">
-              <div class="p-3 bg-blue-100 rounded-xl">
-                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="bg-gradient-to-br from-[#1E9C57]/5 to-transparent rounded-2xl p-8 border border-[#1E9C57]/20 relative">
+              <h3 class="text-xl font-bold text-[#1E9C57] mb-6 flex items-center gap-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                 </svg>
+                Strategis untuk IKN
+              </h3>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-[#1E9C57] text-white flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-sm">Forecasting Kebutuhan</h4>
+                    <p class="text-xs text-gray-600 mt-1">Memprediksi kebutuhan pangan ASN, pekerja konstruksi, dan penduduk baru secara presisi.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-[#1E9C57] text-white flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-sm">Matching Supply-Demand</h4>
+                    <p class="text-xs text-gray-600 mt-1">Menghubungkan hasil panen petani lokal Kaltim langsung dengan permintaan besar IKN.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-[#1E9C57] text-white flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-sm">Kemandirian Pangan</h4>
+                    <p class="text-xs text-gray-600 mt-1">Membangun rantai pasok mandiri agar IKN tidak sepenuhnya bergantung pada pasokan luar pulau.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div class="bg-white rounded-2xl p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-gray-100 hover:border-blue-200 transition duration-300 group">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-200">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-800 text-lg group-hover:text-blue-700 transition">Peran Bank Indonesia</h3>
+                  <p class="text-xs text-gray-500 uppercase tracking-wide font-semibold">Strategic Partner</p>
+                </div>
               </div>
-              <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full font-bold">Logistik</span>
-            </div>
-            <h3 class="text-xl font-bold text-gray-900 mb-3">IKN Distribution Hub</h3>
-            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Pusat manajemen stok digital dan optimasi rute distribusi antar kabupaten. Solusi untuk akses logistik mahal ke daerah Mahulu/Kubar.</p>
-            <ul class="space-y-2">
-              <li class="flex items-center text-sm text-gray-500">
-                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Manajemen <i>Cold Chain</i>
-              </li>
-              <li class="flex items-center text-sm text-gray-500">
-                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Integrasi Jalur Laut & Darat
-              </li>
-            </ul>
-          </div>
-
-          <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 hover:-translate-y-1">
-            <div class="flex items-start justify-between mb-6">
-              <div class="p-3 bg-orange-100 rounded-xl">
-                <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  ></path>
-                </svg>
+              <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                Sebagai otoritas moneter, BI mengintegrasikan data SPI (Survei Pemantauan Harga), analisis <i>volatile food</i>, dan digitalisasi pembayaran (QRIS) ke dalam KFI untuk pengendalian inflasi yang lebih efektif.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full border border-blue-100">TPID Advisor</span>
+                <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full border border-blue-100">QRIS Adoption</span>
+                <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full border border-blue-100">Inflation Control</span>
               </div>
-              <span class="bg-orange-100 text-orange-800 text-xs px-3 py-1 rounded-full font-bold">Ekonomi</span>
             </div>
-            <h3 class="text-xl font-bold text-gray-900 mb-3">Digital Farmer & UMKM Linkage</h3>
-            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Digitalisasi pelaku usaha melalui <i>marketplace</i> komoditas lokal. Mendukung petani masuk rantai pasok IKN dengan pembayaran QRIS.</p>
-            <ul class="space-y-2">
-              <li class="flex items-center text-sm text-gray-500">
-                <svg class="w-4 h-4 text-orange-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Onboarding QRIS Petani
-              </li>
-              <li class="flex items-center text-sm text-gray-500">
-                <svg class="w-4 h-4 text-orange-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Sistem Pesanan Langsung
-              </li>
-            </ul>
-          </div>
 
-          <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 hover:-translate-y-1">
-            <div class="flex items-start justify-between mb-6">
-              <div class="p-3 bg-purple-100 rounded-xl">
-                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
-                  ></path>
-                </svg>
+            <div class="bg-slate-800 rounded-2xl p-8 shadow-xl text-white relative overflow-hidden group">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-[#1E9C57] rounded-full blur-3xl opacity-20 pointer-events-none"></div>
+
+              <div class="relative z-10">
+                <h3 class="font-bold text-xl mb-6 flex items-center gap-3">
+                  <svg class="w-6 h-6 text-[#1E9C57]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                    ></path>
+                  </svg>
+                  Kolaborasi Pentahelix
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5 hover:bg-white/10 transition border border-white/5">
+                    <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+                    <span class="text-sm font-medium text-gray-200">Pemerintah</span>
+                  </div>
+                  <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5 hover:bg-white/10 transition border border-white/5">
+                    <div class="w-2 h-2 rounded-full bg-orange-400"></div>
+                    <span class="text-sm font-medium text-gray-200">Dunia Usaha</span>
+                  </div>
+                  <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5 hover:bg-white/10 transition border border-white/5">
+                    <div class="w-2 h-2 rounded-full bg-purple-400"></div>
+                    <span class="text-sm font-medium text-gray-200">Akademisi</span>
+                  </div>
+                  <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5 hover:bg-white/10 transition border border-white/5">
+                    <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+                    <span class="text-sm font-medium text-gray-200">Media</span>
+                  </div>
+                  <div class="col-span-1 sm:col-span-2 flex items-center gap-3 p-2 rounded-lg bg-white/5 hover:bg-white/10 transition border border-white/5">
+                    <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                    <span class="text-sm font-medium text-gray-200">Komunitas & Gen Z</span>
+                  </div>
+                </div>
               </div>
-              <span class="bg-purple-100 text-purple-800 text-xs px-3 py-1 rounded-full font-bold">AI System</span>
             </div>
-            <h3 class="text-xl font-bold text-gray-900 mb-3">IKN Matching Engine</h3>
-            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Sistem cerdas yang mencocokkan kapasitas produksi lokal (Kabupaten/Kota) dengan proyeksi kebutuhan pangan ASN dan pekerja IKN.</p>
-            <ul class="space-y-2">
-              <li class="flex items-center text-sm text-gray-500">
-                <svg class="w-4 h-4 text-purple-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Forecasting Kebutuhan
-              </li>
-              <li class="flex items-center text-sm text-gray-500">
-                <svg class="w-4 h-4 text-purple-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                Penutupan Gap Produksi
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="alur-kerja" class="py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold text-gray-900">Alur Proses Bisnis KFI</h2>
-          <p class="text-gray-500 mt-2">Dari input data otomatis hingga rekomendasi kebijakan cerdas.</p>
-        </div>
-
-        <div class="relative">
-          <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 -translate-y-1/2 z-0"></div>
-
-          <div class="grid md:grid-cols-4 gap-8 relative z-10">
-            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-lg text-center transform transition hover:-translate-y-2">
-              <div class="w-12 h-12 mx-auto bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 shadow-lg shadow-emerald-200">1</div>
-              <h3 class="font-bold text-gray-900 mb-2">Data Collection</h3>
-              <p class="text-sm text-gray-500 leading-relaxed">Sistem menarik data otomatis (Auto-Fetching) dari API SPI BI, BMKG, dan input manual Dinas Pertanian & BUMD.</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-lg text-center transform transition hover:-translate-y-2">
-              <div class="w-12 h-12 mx-auto bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 shadow-lg shadow-blue-200">2</div>
-              <h3 class="font-bold text-gray-900 mb-2">Data Processing</h3>
-              <p class="text-sm text-gray-500 leading-relaxed">Modul <i>Analyzer</i> mengolah data supply-demand, mendeteksi volatilitas harga, dan optimasi rute logistik.</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-lg text-center transform transition hover:-translate-y-2">
-              <div class="w-12 h-12 mx-auto bg-orange-500 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 shadow-lg shadow-orange-200">3</div>
-              <h3 class="font-bold text-gray-900 mb-2">Dashboard Output</h3>
-              <p class="text-sm text-gray-500 leading-relaxed">Visualisasi <i>Heat Map</i> daerah surplus-defisit, grafik harga pangan strategis, dan status distribusi per kabupaten.</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-lg text-center transform transition hover:-translate-y-2">
-              <div class="w-12 h-12 mx-auto bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4 shadow-lg shadow-purple-200">4</div>
-              <h3 class="font-bold text-gray-900 mb-2">Decision Support</h3>
-              <p class="text-sm text-gray-500 leading-relaxed">AI memberikan rekomendasi otomatis: Operasi Pasar, Penambahan Kapal, atau Penyaluran Stok ke daerah defisit.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="dashboard" class="py-20 bg-slate-900 text-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="mb-12">
-          <h2 class="text-3xl font-bold sm:text-4xl">Tampilan Dashboard Terpadu</h2>
-          <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Visualisasi data pangan strategis, heat map distribusi, dan rekomendasi kebijakan dalam satu layar.</p>
-        </div>
-
-        <div class="relative rounded-xl bg-gray-800 border border-gray-700 shadow-2xl overflow-hidden mx-auto max-w-5xl">
-          <div class="bg-gray-800 border-b border-gray-700 px-4 py-3 flex items-center gap-2">
-            <div class="w-3 h-3 rounded-full bg-red-500"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500"></div>
-            <div class="ml-4 bg-gray-900 text-xs text-gray-500 px-3 py-1 rounded-md flex-1 text-left font-mono">https://dashboard.kaltim-food-integrator.id/monitoring-supply</div>
-          </div>
-
-          <div class="relative group">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Dashboard Analytics KFI" class="w-full h-auto opacity-90 group-hover:opacity-100 transition duration-500" />
-
-            <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition duration-300">
-              <a href="#" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-full font-bold shadow-lg transform hover:scale-105 transition"> Lihat Demo Live </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 border-t border-gray-800 pt-8">
-          <div>
-            <div class="text-3xl font-bold text-emerald-400">10 Kab/Kota</div>
-            <div class="text-sm text-gray-500">Terintegrasi</div>
-          </div>
-          <div>
-            <div class="text-3xl font-bold text-blue-400">Real-time</div>
-            <div class="text-sm text-gray-500">Update Data BI</div>
-          </div>
-          <div>
-            <div class="text-3xl font-bold text-orange-400">150+</div>
-            <div class="text-sm text-gray-500">Mitra Petani & UMKM</div>
-          </div>
-          <div>
-            <div class="text-3xl font-bold text-purple-400">98%</div>
-            <div class="text-sm text-gray-500">Akurasi Prediksi AI</div>
           </div>
         </div>
       </div>
@@ -411,182 +869,339 @@
           <span class="text-emerald-600 font-bold tracking-wider uppercase text-xs">Kolaborasi Strategis</span>
           <p class="mt-2 text-xl font-semibold text-gray-400">Didukung Oleh Sinergi Pentahelix</p>
         </div>
-
         <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center justify-items-center opacity-80">
           <div class="group cursor-pointer transition-all duration-300 hover:scale-110">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqy51tKmalks-TGvju96fs-I_mKQD3-NUBDF4Z1gqIF_1Wu9foqqAvGdqPMR4f1ZC3aF4&usqp=CAU" alt="Bank Indonesia" class="h-12 md:h-14 w-auto object-contain" />
           </div>
-
           <div class="group cursor-pointer transition-all duration-300 hover:scale-110">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK9gXkKdtXzcMK8Tz35leMlPxnb4olkmD9AQ&s" alt="Pemprov Kaltim" class="h-14 md:h-16 w-auto object-contain" />
           </div>
-
           <div class="group cursor-pointer transition-all duration-300 hover:scale-110">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4mf5Qykv4gd-zzfkcton6VPYG4YAsUUtNnA&s" alt="IKN Nusantara" class="h-16 md:h-20 w-auto object-contain" />
           </div>
-
           <div class="group cursor-pointer transition-all duration-300 hover:scale-110">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmCOF87OFTZ3_YVe67kih32mRdrmwohpUFvg&s" alt="Perum Bulog" class="h-12 md:h-14 w-auto object-contain" />
           </div>
-
-          <div class="group cursor-pointer transition-all duration-300 hover:scale-110">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Logo_BMKG_%282010%29.png" alt="BMKG" class="h-12 md:h-14 w-auto object-contain" />
-          </div>
+          <div class="group cursor-pointer transition-all duration-300 hover:scale-110"><img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Logo_BMKG_%282010%29.png" alt="BMKG" class="h-12 md:h-14 w-auto object-contain" /></div>
         </div>
-
         <p class="mt-10 text-xs text-gray-400">Data terintegrasi melalui API Publik dan Kerjasama Antar Daerah (KAD).</p>
       </div>
     </section>
 
-    <footer class="relative bg-slate-950 text-gray-300 pt-20 pb-8 border-t border-gray-800">
-      <!-- Background Gradient -->
-      <div class="absolute inset-0 overflow-hidden z-0">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-600/5 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-600/5 rounded-full blur-3xl"></div>
+    <footer class="relative bg-slate-900 text-gray-300 pt-20 pb-10 border-t border-slate-800 font-sans">
+      <div class="absolute inset-0 overflow-hidden z-0 pointer-events-none">
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-[#1E9C57]/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-[#004B8D]/10 rounded-full blur-3xl"></div>
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <!-- Main Footer Content -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          <!-- Brand Column -->
           <div class="col-span-1 md:col-span-1">
             <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-cyan-500 rounded-lg flex items-center justify-center">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
+              <div class="w-10 h-10 bg-gradient-to-br from-[#1E9C57] to-[#004B8D] rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/50">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
               </div>
               <div>
                 <div class="font-bold text-xl text-white tracking-tight">KFI</div>
-                <div class="text-xs text-emerald-400 font-semibold">Food Integrator</div>
+                <div class="text-[10px] text-[#1E9C57] font-bold uppercase tracking-wider">Food Integrator</div>
               </div>
             </div>
-            <p class="text-sm text-gray-400 leading-relaxed mb-6 max-w-sm">Platform digital yang menyatukan petani lokal, UMKM, pemerintah, dan IKN dalam ekosistem supply chain pangan terpadu.</p>
-            <!-- Social Icons -->
-            <div class="flex gap-3">
-              <a href="#" class="social-icon" title="LinkedIn">
-                <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+            <p class="text-sm text-gray-400 leading-relaxed mb-6 max-w-sm">Platform digital supply chain pangan terpadu untuk pengendalian inflasi dan ketahanan pangan IKN.</p>
+
+            <div class="flex gap-4">
+              <a href="#" class="text-gray-500 hover:text-[#1E9C57] transition transform hover:-translate-y-1"
+                ><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path
                     d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
-                  />
-                </svg>
-              </a>
-              <a href="#" class="social-icon" title="Twitter">
-                <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7a10.6 10.6 0 01-9 5" />
-                </svg>
-              </a>
-              <a href="#" class="social-icon" title="GitHub">
-                <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+                  /></svg
+              ></a>
+              <a href="#" class="text-gray-500 hover:text-[#1E9C57] transition transform hover:-translate-y-1"
+                ><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7a10.6 10.6 0 01-9 5" /></svg
+              ></a>
+              <a href="#" class="text-gray-500 hover:text-[#1E9C57] transition transform hover:-translate-y-1"
+                ><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path
                     d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                  />
-                </svg>
-              </a>
-              <a href="#" class="social-icon" title="Instagram">
-                <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2" />
-                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="currentColor" stroke-width="2" />
-                  <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" />
-                </svg>
-              </a>
+                  /></svg
+              ></a>
             </div>
           </div>
 
-          <!-- Produk Column -->
           <div>
             <h4 class="font-bold text-lg text-white mb-6 flex items-center gap-2">
-              <div class="w-1 h-6 bg-gradient-to-b from-emerald-500 to-cyan-500 rounded-full"></div>
+              <div class="w-1 h-6 bg-gradient-to-b from-[#1E9C57] to-[#004B8D] rounded-full"></div>
               Produk
             </h4>
-            <ul class="space-y-3">
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Dashboard Publik</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Portal Admin Dinas</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Marketplace UMKM</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">API Integration</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Mobile App</a></li>
+            <ul class="space-y-3 text-sm">
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Dashboard Publik</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Portal Admin Dinas</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Marketplace UMKM</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">API Integration</a></li>
             </ul>
           </div>
-
-          <!-- Fitur Column -->
           <div>
             <h4 class="font-bold text-lg text-white mb-6 flex items-center gap-2">
-              <div class="w-1 h-6 bg-gradient-to-b from-emerald-500 to-cyan-500 rounded-full"></div>
-              Fitur
+              <div class="w-1 h-6 bg-gradient-to-b from-[#1E9C57] to-[#004B8D] rounded-full"></div>
+              Fitur Utama
             </h4>
-            <ul class="space-y-3">
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Food Price Monitor</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Supply Chain Tracker</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Distribution Optimizer</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Risk Alert System</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Policy Recommendation</a></li>
+            <ul class="space-y-3 text-sm">
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Food Price Monitor</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Supply Chain Tracker</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Risk Alert System</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Policy Recommendation</a></li>
             </ul>
           </div>
-
-          <!-- Support Column -->
           <div>
             <h4 class="font-bold text-lg text-white mb-6 flex items-center gap-2">
-              <div class="w-1 h-6 bg-gradient-to-b from-emerald-500 to-cyan-500 rounded-full"></div>
-              Support
+              <div class="w-1 h-6 bg-gradient-to-b from-[#1E9C57] to-[#004B8D] rounded-full"></div>
+              Dukungan
             </h4>
-            <ul class="space-y-3">
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Dokumentasi</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">FAQ & Bantuan</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Hubungi Tim</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Status Sistem</a></li>
-              <li><a href="#" class="link-hover text-gray-400 hover:text-emerald-400">Keamanan Data</a></li>
+            <ul class="space-y-3 text-sm">
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Dokumentasi API</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Pusat Bantuan</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-[#1E9C57] transition block hover:translate-x-1">Politeknik Negeri Samarinda</a></li>
             </ul>
           </div>
         </div>
 
-        <!-- Bottom Links & Copyright -->
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div class="flex flex-wrap gap-6 text-sm text-gray-500">
-            <a href="#" class="link-hover hover:text-emerald-400">Privacy Policy</a>
-            <a href="#" class="link-hover hover:text-emerald-400">Terms of Service</a>
-            <a href="#" class="link-hover hover:text-emerald-400">Cookie Policy</a>
-            <a href="#" class="link-hover hover:text-emerald-400">Sitemap</a>
+        <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-xs text-gray-500 order-3 md:order-1">
+            <p>&copy; 2025 Kaltim Food Integrator. All rights reserved.</p>
+            <div class="flex gap-4 mt-2">
+              <a href="#" class="hover:text-white transition">Privacy</a>
+              <a href="#" class="hover:text-white transition">Terms</a>
+              <a href="#" class="hover:text-white transition">Sitemap</a>
+            </div>
           </div>
-          <div class="text-sm text-gray-500 text-center md:text-right">
-            <p>&copy; 2025 Kaltim Food Integrator. Dikembangkan oleh Politeknik Negeri Samarinda.</p>
-            <p class="mt-2 text-xs text-gray-600">Didukung oleh: Bank Indonesia • IKN Authority • Pemprov Kaltim • BULOG • BMKG</p>
+
+          <div class="flex flex-col sm:flex-row items-center gap-6 order-1 md:order-2">
+            <div class="bg-gray-800 border border-gray-700 text-gray-300 px-4 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase flex items-center gap-2 shadow-lg">
+              <span class="w-2 h-2 rounded-full bg-[#1E9C57] animate-pulse"></span>
+              Prototype for YELP 2025
+            </div>
+
+            <div class="flex items-center gap-4 bg-white/5 px-4 py-2 rounded-lg border border-white/5 backdrop-blur-sm">
+              <p class="text-[10px] text-gray-500 mr-2 uppercase tracking-wide font-bold">Supported by:</p>
+              <img src="logo-bi.png" alt="Bank Indonesia" class="h-6 w-auto" [cite_start]title="Bank Indonesia (Non-Komersial)" />
+
+              <div class="h-4 w-px bg-gray-600"></div>
+
+              <img src="logo-ikn.png" alt="IKN Nusantara" class="h-8 w-auto" [cite_start]title="Ibu Kota Nusantara" />
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Back to Top Button -->
       <button
         id="backToTop"
-        class="fixed bottom-8 right-8 w-12 h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-lg opacity-0 transform translate-y-4 transition-all duration-300 flex items-center justify-center hover:scale-110 z-40"
-        title="Back to Top"
+        class="fixed bottom-8 right-8 w-12 h-12 bg-[#1E9C57] hover:bg-[#168046] text-white rounded-full shadow-lg shadow-green-900/50 opacity-0 invisible transform translate-y-4 transition-all duration-300 flex items-center justify-center hover:scale-110 z-40 group"
+        title="Kembali ke Atas"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-        </svg>
+        <svg class="w-6 h-6 group-hover:-translate-y-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
       </button>
     </footer>
 
-    <script>
-      // Ambil elemen button dan menu
-      const btn = document.querySelector("button.md\\:hidden");
-      const menu = document.querySelector(".md\\:flex");
-
-      // Kalau button diklik (di tampilan HP)
-      // Karena struktur HTML kita tadi agak trick,
-      // saranku tambahkan id="mobile-menu" di div menu navbar tadi kalau mau perfect.
-      // TAPI, cara paling gampang tanpa ubah HTML atas:
-
-      // Cukup biarkan script kosong dulu kalau gak urgent.
-      // Atau kalau mau tombol hamburger jalan, kasih ID dulu ke menu di Navbar tadi.
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
     <script>
-      const mobileBtn = document.querySelector("nav button");
-      const navLinks = document.querySelector("nav .hidden.md\\:flex"); // Ini target menu desktop
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- 1. BACK TO TOP LOGIC ---
+        const backToTopBtn = document.getElementById("backToTop");
+        if (backToTopBtn) {
+          window.addEventListener("scroll", () => {
+            if (window.scrollY > 300) {
+              backToTopBtn.classList.remove("opacity-0", "invisible", "translate-y-4");
+              backToTopBtn.classList.add("opacity-100", "visible", "translate-y-0");
+            } else {
+              backToTopBtn.classList.add("opacity-0", "invisible", "translate-y-4");
+              backToTopBtn.classList.remove("opacity-100", "visible", "translate-y-0");
+            }
+          });
+          backToTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
 
-      // Kita buat menu mobile sederhana sendiri karena struktur atas tadi hidden
-      mobileBtn.addEventListener("click", () => {
-        alert("Menu Mobile: \n1. Beranda\n2. Dashboard\n3. Fitur\n(Versi Desktop lebih optimal)");
+        // --- 2. DATA GRAFIK HARGA BERAS ---
+        var optionsBeras = {
+          series: [{ name: "Harga Beras (Rp)", data: [13900, 14000, 14050, 14200, 14150] }],
+          chart: { height: 300, type: "area", fontFamily: "Inter, sans-serif", zoom: { enabled: false }, toolbar: { show: false } },
+          colors: ["#1E9C57"],
+          dataLabels: { enabled: false },
+          stroke: { curve: "smooth", width: 2 },
+          fill: { type: "gradient", gradient: { shadeIntensity: 1, opacityFrom: 0.7, opacityTo: 0.2, stops: [0, 90, 100] } },
+          xaxis: { categories: ["20 Nov", "21 Nov", "22 Nov", "23 Nov", "24 Nov"], axisBorder: { show: false }, axisTicks: { show: false } },
+          yaxis: { min: 13500, max: 14500, tickAmount: 4 },
+          grid: { strokeDashArray: 4, borderColor: "#f1f1f1" },
+          tooltip: {
+            y: {
+              formatter: function (val) {
+                return "Rp " + val;
+              },
+            },
+          },
+        };
+        var chartBeras = new ApexCharts(document.querySelector("#chartHargaBeras"), optionsBeras);
+        chartBeras.render();
+
+        // --- 3. DATA GRAFIK NERACA PANGAN ---
+        var optionsSurplus = {
+          series: [{ name: "Ton", data: [1200, 350, -900, -300, 800, 450] }],
+          chart: { height: 300, type: "bar", fontFamily: "Inter, sans-serif", toolbar: { show: false } },
+          plotOptions: {
+            bar: {
+              borderRadius: 4,
+              columnWidth: "50%",
+              colors: {
+                ranges: [
+                  { from: -1000, to: 0, color: "#EF4444" },
+                  { from: 1, to: 2000, color: "#1E9C57" },
+                ],
+              },
+            },
+          },
+          dataLabels: { enabled: false },
+          xaxis: { categories: ["Kukar", "PPU", "BPP", "Mahulu", "Kutim", "Berau"], axisBorder: { show: false }, axisTicks: { show: false } },
+          grid: { strokeDashArray: 4, borderColor: "#f1f1f1" },
+          tooltip: {
+            y: {
+              formatter: function (val) {
+                return val + " Ton";
+              },
+            },
+          },
+        };
+        var chartSurplus = new ApexCharts(document.querySelector("#chartSurplus"), optionsSurplus);
+        chartSurplus.render();
+      });
+      // Heat Map Data
+      const heatMapData = [
+        { name: "Kukar", stok: 3200, unit: "ton", status: "surplus", detail: "+1.200 ton" },
+        { name: "PPU", stok: 2100, unit: "ton", status: "surplus", detail: "+350 ton" },
+        { name: "Berau", stok: 1950, unit: "ton", status: "surplus", detail: "+450 ton" },
+        { name: "Kutim", stok: 2800, unit: "ton", status: "surplus", detail: "+800 ton" },
+        { name: "Samarinda", stok: 1500, unit: "ton", status: "cukup", detail: "Cukup 15 hari" },
+        { name: "Balikpapan", stok: 800, unit: "ton", status: "defisit", detail: "-900 ton" },
+        { name: "Mahulu", stok: 200, unit: "ton", status: "defisit", detail: "-300 ton (Akses Putus)" },
+        { name: "Paser", stok: 1200, unit: "ton", status: "surplus", detail: "+200 ton" },
+        { name: "IKN", stok: 2150, unit: "ton", status: "surplus", detail: "+350 ton (Strategic Reserve)" },
+      ];
+
+      // Render Heat Map Grid
+      function renderHeatMap() {
+        const grid = document.getElementById("heatMapGrid");
+        grid.innerHTML = heatMapData
+          .map(
+            (item, index) => `
+                <div class="heat-card ${item.status} rounded-xl p-4 relative group" style="animation-delay: ${index * 50}ms; animation: slideUp 0.4s ease-out forwards; opacity: 0;">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">${item.name}</h4>
+                            <p class="text-xs text-gray-500 mt-1">${item.detail}</p>
+                        </div>
+                        <span class="status-dot ${item.status}"></span>
+                    </div>
+                    
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-xl font-bold text-slate-900">${item.stok}</span>
+                        <span class="text-[10px] text-gray-500 font-medium">${item.unit}</span>
+                    </div>
+
+                    <!-- Hover Tooltip -->
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-slate-900 text-white text-[10px] px-3 py-2 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap z-20 pointer-events-none font-medium">
+                        Stok: ${item.stok} ${item.unit}
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+
+        // Add animation
+        const style = document.createElement("style");
+        style.textContent = `
+                @keyframes slideUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            `;
+        document.head.appendChild(style);
+      }
+
+      // Charts Initialization
+      function initCharts() {
+        // Chart 1: Tren Harga Beras
+        const optionsBeras = {
+          series: [{ name: "Harga Beras (Rp)", data: [13900, 14000, 14050, 14200, 14150, 14100, 14050] }],
+          chart: { height: 250, type: "area", fontFamily: "Inter, sans-serif", zoom: { enabled: false }, toolbar: { show: false } },
+          colors: ["#004B8D"],
+          dataLabels: { enabled: false },
+          stroke: { curve: "smooth", width: 2.5 },
+          fill: { type: "gradient", gradient: { shadeIntensity: 1, opacityFrom: 0.6, opacityTo: 0.1, stops: [0, 90, 100] } },
+          xaxis: { categories: ["20 Nov", "21 Nov", "22 Nov", "23 Nov", "24 Nov", "25 Nov", "Hari ini"], axisBorder: { show: false }, axisTicks: { show: false } },
+          yaxis: { min: 13500, max: 14500, tickAmount: 4 },
+          grid: { strokeDashArray: 4, borderColor: "#e5e7eb" },
+          tooltip: {
+            y: {
+              formatter: function (val) {
+                return "Rp " + val.toLocaleString("id-ID");
+              },
+            },
+          },
+        };
+        new ApexCharts(document.querySelector("#chartHargaBeras"), optionsBeras).render();
+
+        // Chart 2: Neraca Pangan
+        const optionsSurplus = {
+          series: [{ name: "Ton", data: [1200, 350, -900, -300, 800, 450, 200] }],
+          chart: { height: 250, type: "bar", fontFamily: "Inter, sans-serif", toolbar: { show: false } },
+          plotOptions: {
+            bar: {
+              borderRadius: 6,
+              columnWidth: "60%",
+              colors: {
+                ranges: [
+                  { from: -1000, to: 0, color: "#EF4444" },
+                  { from: 1, to: 2000, color: "#1E9C57" },
+                ],
+              },
+            },
+          },
+          dataLabels: { enabled: false },
+          xaxis: { categories: ["Kukar", "PPU", "Balik", "Mahulu", "Kutim", "Berau", "Paser"], axisBorder: { show: false }, axisTicks: { show: false } },
+          grid: { strokeDashArray: 4, borderColor: "#e5e7eb" },
+          tooltip: {
+            y: {
+              formatter: function (val) {
+                return val + " Ton";
+              },
+            },
+          },
+        };
+        new ApexCharts(document.querySelector("#chartSurplus"), optionsSurplus).render();
+      }
+
+      // Initialize on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        renderHeatMap();
+        initCharts();
+      });
+
+      // Filter buttons functionality
+      document.querySelectorAll('.filter-btn:not([type="button"])').forEach((btn, index) => {
+        if (index > 0) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll('.filter-btn:not([type="button"])').forEach((b) => b.classList.remove("active"));
+            this.classList.add("active");
+            // Bisa tambah logika filter di sini
+          });
+        }
       });
     </script>
   </body>
